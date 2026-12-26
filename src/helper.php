@@ -157,7 +157,6 @@ class helper
             'age'               => $_POST['userAge'],
         ];
 
-        BooklyHelper::create_or_update_bookly_customer($_POST['userPhoneNumber'] , $_POST['userFirstName'] , $_POST['userLastName']);
 
         foreach ($meta as $key => $value) {
 
