@@ -8,6 +8,12 @@
 
   grid-template-columns: 215px 1fr 132px;
 
+  @include mixins.laptopResponsive{
+
+    grid-template-columns: 190px 1fr 132px;
+
+  }
+
   position: absolute;
 
   top: 20px;
@@ -97,6 +103,12 @@
 
     }
 
+    @include mixins.laptopResponsive{
+
+      font : var(--reyhane-typography-b2);
+
+    }
+
 
   }
 
@@ -113,6 +125,14 @@
         padding-left: 24px;
 
         padding-right: 24px;
+
+        @include mixins.laptopResponsive{
+
+          padding-left: 13px;
+
+          padding-right: 13px;
+
+        }
 
         text-align: center;
 
@@ -138,6 +158,13 @@
 
           font : var(--reyhane-typography-b1);
 
+          @include mixins.laptopResponsive{
+
+            font : var(--reyhane-typography-b2);
+
+
+          }
+
           color: var(--reyhane-color-netural-900);
 
         }
@@ -159,6 +186,12 @@
     .reyhane-header-logo-image{
 
       width: 45px;
+
+      @include mixins.laptopResponsive{
+
+        width: 35px;
+
+      }
 
       height: auto;
 

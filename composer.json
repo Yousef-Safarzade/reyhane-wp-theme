@@ -12,6 +12,7 @@
         }
     ],
     "require": {
-        "morilog/jalali": "^3.5"
+        "morilog/jalali": "^3.5",
+        "melipayamak/php": "^2.0"
     }
 }

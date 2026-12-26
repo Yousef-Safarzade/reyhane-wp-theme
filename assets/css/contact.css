@@ -28,6 +28,11 @@
   max-width: 430px;
   margin-bottom: 24px;
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .page-template-contact .reyhane-contact-main-container .contact-description {
+    max-width: 90%;
+  }
+}
 .page-template-contact .reyhane-contact-main-container .contact-info .contact-info-item {
   margin-bottom: 24px;
 }
@@ -58,6 +63,11 @@
 .page-template-contact .reyhane-contact-main-container .contact-info .contact-info-item .contact-info-item-description-section .contact-info-item-description.split-description {
   display: flex;
   gap: 10px;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .page-template-contact .reyhane-contact-main-container .contact-info .contact-info-item .contact-info-item-description-section .contact-info-item-description {
+    width: 80%;
+  }
 }
 .page-template-contact .reyhane-contact-main-container .get-consultant {
   background: var(--reyhane-color-secondary-600);

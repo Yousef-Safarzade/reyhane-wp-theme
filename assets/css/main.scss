@@ -20,6 +20,12 @@ body{
 
   max-width: calc( var(--reyhane-container-width) * 1px) !important;
 
+  @include mixins.laptopResponsive{
+
+    max-width: 90% !important;
+
+  }
+
   width: 100%;
 
 }

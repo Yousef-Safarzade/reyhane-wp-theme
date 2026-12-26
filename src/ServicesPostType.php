@@ -63,6 +63,7 @@ class ServicesPostType
             'has_archive'        => true,
             'hierarchical'       => false,
             'menu_position'      => null,
+            'menu_icon'          => 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPgo8c3ZnIGZpbGw9IiMwMDAwMDAiIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMiwxQTExLDExLDAsMSwwLDIzLDEyLDExLjAxMywxMS4wMTMsMCwwLDAsMTIsMVptMCwyMGE5LDksMCwxLDEsOS05QTkuMDExLDkuMDExLDAsMCwxLDEyLDIxWm0xLjY2Ny0xMC42NjdIMTd2My4zMzRIMTMuNjY3VjE3SDEwLjMzM1YxMy42NjdIN1YxMC4zMzNoMy4zMzNWN2gzLjMzNFoiLz48L3N2Zz4=',
             'supports'           => array( 'title', 'editor',  'thumbnail' ),
         );
 
@@ -102,11 +103,7 @@ class ServicesPostType
 
             $result[$service]['sub_title'] = get_post_meta($service , 'service_subtitle', true);
 
-            if( empty( $result[$service]['sub_title'] ) ) {
-
-                $result[$service]['sub_title'] = 'سفیدی طبیعی لبخند';
-                
-            }
+            $result[$service]['menu_title'] = get_post_meta($service , 'menu_title', true);
 
             if( empty($result[$service]['thumbnail_url']) ){
 

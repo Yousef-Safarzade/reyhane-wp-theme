@@ -317,6 +317,12 @@
 
             margin-bottom: 0;
 
+            @include mixins.laptopResponsive{
+
+              text-align: center;
+
+            }
+
           }
 
         }
@@ -419,6 +425,14 @@
             font: var(--reyhane-typography-b1);
 
             color : var(--reyhane-color-netural-700);
+
+            @include mixins.laptopResponsive{
+
+              font : var(--reyhane-typography-b2);
+
+              gap: 4px;
+
+            }
 
 
           }

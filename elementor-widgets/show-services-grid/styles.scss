@@ -18,6 +18,12 @@
 
   &.columns-6{ grid-template-columns: repeat(6,1fr) }
 
+  @include mixins.laptopResponsive{
+
+    grid-template-columns: repeat(3, 1fr) !important;
+
+  }
+
   padding: 48px 24px;
 
   border-radius: 24px;

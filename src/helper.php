@@ -43,8 +43,6 @@ class helper
 
     public static function englishToPersianNumber($input)
     {
-
-
         return strtr($input, [
             '0' => '۰',
             '1' => '۱',
@@ -213,13 +211,13 @@ class helper
     }
 
 
-    public static function convert_date_to_shamsi($date_string){
+    public static function convert_date_to_shamsi($date_string , $format = 'j  F  Y - H:i'){
 
         $date = new DateTime($date_string);
 
         $jDate = \Morilog\Jalali\Jalalian::fromDateTime($date);
 
-        return $jDate->format('j  F  Y - H:i');
+        return $jDate->format( $format );
 
     }
 
@@ -248,7 +246,11 @@ class helper
 
         for ($i = 0; $i < 90; $i++) {
 
-            $dates[] = strtotime("+$i days");
+            $timestamp = strtotime('+' . $i . ' days', time());
+
+            $formatted_date =  date('Y-m-d', $timestamp);
+
+            $dates[] = ['timestamp' => $timestamp , 'formatted_date' => $formatted_date];
 
         }
 

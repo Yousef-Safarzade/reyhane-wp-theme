@@ -6,30 +6,35 @@
 
     wp_safe_redirect( \Reyhane\config::$websiteUrl . "/login" );
 
-
 } ?>
 
+<?php
 
-<?php if ( !Reyhane\BooklyHelper::check_user_session() ){
+$cart = WC()->cart;
 
-    $user_session = Reyhane\BooklyHelper::generate_user_session();
+$items = $cart->get_cart();
 
-} ?>
+?>
+
 
 <div class="reyhane-appointment-form-container reyhane-container reyhane-center-container">
 
-    <?php get_template_part('/templates/appointment/section','top-bar'); ?>
+    <?php get_template_part('/templates/appointment/section','top-bar' , [ 'payment' => !empty($items) ]); ?>
 
     <div class="reyhane-appointment-main-container">
 
-        <?php get_template_part('/templates/appointment/section','services' );  ?>
+        <?php get_template_part('/templates/appointment/section','services' , [ 'payment' => empty($items) ]);  ?>
 
         <?php get_template_part('/templates/appointment/section','calendar' ); ?>
 
-        <?php get_template_part('/templates/appointment/section','payment' ); ?>
+        <?php get_template_part('/templates/appointment/section','payment' , [ 'payment' => !empty($items)  ] ); ?>
+
+        <?php get_template_part('/templates/appointment/section','finish'); ?>
 
     </div>
 
 </div>
+
+<?php get_template_part('/templates/appointment/section','confirm-appointment-popup'); ?>
 
 <?php get_footer('appointment'); ?>

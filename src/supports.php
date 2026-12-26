@@ -13,6 +13,9 @@ class supports
         add_action('widgets_init', [__CLASS__,'register_widgets'] );
 
 
+        add_action('after_setup_theme', [__CLASS__,'load_textdomain'] );
+
+
     }
 
 
@@ -66,6 +69,12 @@ class supports
 
     }
 
+
+    public static function load_textdomain(){
+
+        load_theme_textdomain('reyhane-wp-theme', get_template_directory() . '/languages');
+
+    }
 
 
 

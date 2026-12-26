@@ -12,6 +12,12 @@
 
     grid-template-columns: 2fr 7fr;
 
+    @include mixins.laptopResponsive{
+
+      grid-template-columns: 3fr 7fr;
+
+    }
+
     gap: 24px;
 
     margin-top: 180px !important;
@@ -234,6 +240,12 @@
 
       }
 
+      @include mixins.laptopResponsive{
+
+        padding: 25px;
+
+      }
+
       .reyhane-edit-user-data-form{
 
 
@@ -442,6 +454,13 @@
         }
 
 
+        @include mixins.laptopResponsive{
+
+          gap: 20px;
+
+        }
+
+
         .appointment-data-column{
 
           @include mixins.mobileResponsive{
@@ -498,6 +517,12 @@
               display: flex;
 
               align-items: center;
+
+            }
+
+            @include mixins.laptopResponsive{
+
+              font: var(--reyhane-typography-b2);
 
             }
 
@@ -656,6 +681,14 @@
 
         grid-template-columns: repeat(3 , minmax(190px, 1fr));
 
+        @include mixins.laptopResponsive{
+
+          grid-template-columns: repeat(3 ,1fr ) !important;
+
+          gap: 20px;
+
+        }
+
         gap: 30px;
 
         &.hide-column-title{
@@ -681,6 +714,20 @@
           padding-top: 20px;
 
           gap: 15px;
+
+        }
+
+
+        @include mixins.laptopResponsive{
+
+          grid-template-columns: repeat(3 , minmax(160px, 1fr));
+
+        }
+
+
+        @include mixins.tabletResponsive{
+
+          grid-template-columns: repeat(3 , minmax(160px, 1fr));
 
         }
 
@@ -737,6 +784,8 @@
 
             justify-content: center;
 
+            word-spacing: 2px;
+
             @include mixins.mobileResponsive{
 
               height: 40px;
@@ -744,6 +793,15 @@
               display: flex;
 
               align-items: center;
+
+            }
+
+            @include mixins.laptopResponsive{
+
+              font: var(--reyhane-typography-b3);
+
+              word-spacing: 1px;
+
 
             }
 

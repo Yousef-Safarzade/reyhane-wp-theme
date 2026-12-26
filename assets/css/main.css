@@ -7,6 +7,13 @@ body {
 
 .reyhane-container {
   max-width: calc(var(--reyhane-container-width) * 1px) !important;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-container {
+    max-width: 90% !important;
+  }
+}
+.reyhane-container {
   width: 100%;
 }
 
@@ -350,6 +357,13 @@ body {
   padding: 16px 12px;
   display: grid;
   grid-template-columns: 215px 1fr 132px;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-header {
+    grid-template-columns: 190px 1fr 132px;
+  }
+}
+.reyhane-header {
   position: absolute;
   top: 20px;
   left: 50%;
@@ -401,6 +415,11 @@ body {
     font: var(--reyhane-typography-c2);
   }
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-header .reyhane-header-logo-text {
+    font: var(--reyhane-typography-b2);
+  }
+}
 .reyhane-header .reyhane-header-menu-wrapper ul {
   list-style: none;
   padding: 0;
@@ -408,6 +427,14 @@ body {
 .reyhane-header .reyhane-header-menu-wrapper ul li {
   padding-left: 24px;
   padding-right: 24px;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-header .reyhane-header-menu-wrapper ul li {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+.reyhane-header .reyhane-header-menu-wrapper ul li {
   text-align: center;
   border-left: 1px solid var(--reyhane-color-netural-400);
   border-right: 1px solid var(--reyhane-color-netural-400);
@@ -421,6 +448,13 @@ body {
 .reyhane-header .reyhane-header-menu-wrapper ul li a {
   text-decoration: none;
   font: var(--reyhane-typography-b1);
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-header .reyhane-header-menu-wrapper ul li a {
+    font: var(--reyhane-typography-b2);
+  }
+}
+.reyhane-header .reyhane-header-menu-wrapper ul li a {
   color: var(--reyhane-color-netural-900);
 }
 .reyhane-header .reyhane-header-logo-wrapper {
@@ -429,6 +463,13 @@ body {
 }
 .reyhane-header .reyhane-header-logo-wrapper .reyhane-header-logo-image {
   width: 45px;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-header .reyhane-header-logo-wrapper .reyhane-header-logo-image {
+    width: 35px;
+  }
+}
+.reyhane-header .reyhane-header-logo-wrapper .reyhane-header-logo-image {
   height: auto;
   margin-left: 10px;
 }
@@ -581,6 +622,14 @@ footer .reyhane-widget-wrapper {
     grid-template-columns: 1fr 1fr;
   }
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  footer .reyhane-widget-wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+}
 footer .reyhane-widget-wrapper .reyhane-widget-column {
   border-right: 1px dashed var(--reyhane-color-netural-400);
   padding-right: 25px;
@@ -603,12 +652,24 @@ footer .reyhane-widget-wrapper .reyhane-widget-column:first-child {
     border: none;
   }
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  footer .reyhane-widget-wrapper .reyhane-widget-column {
+    padding-right: 15px;
+    border: none;
+    border-bottom: 1px dashed var(--reyhane-color-netural-400) !important;
+  }
+}
 footer .reyhane-widget-wrapper .widget_reyhane_about img {
   max-width: 50px;
   margin-bottom: 10px;
 }
 footer .reyhane-widget-wrapper .widget_reyhane_about .reyhane-about-widget-title {
   margin-bottom: 5px;
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  footer .reyhane-widget-wrapper .widget_reyhane_about .reyhane-about-widget-title {
+    font: var(--reyhane-typography-b1);
+  }
 }
 footer .reyhane-widget-wrapper .widget_reyhane_about .reyhane-about-widget-quote {
   margin-top: 15px;
@@ -1075,6 +1136,11 @@ footer .reyhane-footer-banner .reyhane-footer-banner-wrapper .reyhane-make-appoi
     padding: 32px 16px;
   }
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .wpcf7[data-wpcf7-id="233"] {
+    padding: 30px 20px;
+  }
+}
 .wpcf7[data-wpcf7-id="233"] .reyhane-contact-form-split-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1498,6 +1564,13 @@ body.reyhane-have-global-top-banner .reyhane-global-top-banner .reyhane-global-t
   display: grid;
   gap: 24px;
   grid-template-columns: repeat(3, 1fr);
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .archive.post .reyhane-archive-items-container, .archive.category .reyhane-archive-items-container, .archive.tag .reyhane-archive-items-container, .blog .reyhane-archive-items-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.archive.post .reyhane-archive-items-container, .archive.category .reyhane-archive-items-container, .archive.tag .reyhane-archive-items-container, .blog .reyhane-archive-items-container {
   border-radius: 12px;
   margin-bottom: 80px !important;
 }

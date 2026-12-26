@@ -2,9 +2,11 @@
 
 $dates = \Reyhane\helper::get_next_90_days();
 
-$staff = \Bookly\Lib\Entities\Staff::query()->limit( 1 )->find();
+$times = ["08:00","10:00","12:00","14:00","16:00","18:00","20:00","22:00"];
 
-$appointments = \Reyhane\BooklyHelper::get_all_future_appointments();
+$holidays = \Reyhane\HolidaysPostType::get_all_holidays_dates();
+
+$first = true;
 
 ?>
 
@@ -17,7 +19,6 @@ $appointments = \Reyhane\BooklyHelper::get_all_future_appointments();
             تاریخ نوبت انتخاب کنید
 
         </h2>
-
 
         <div class="reyhane-appointment-arrow-container">
 
@@ -43,19 +44,29 @@ $appointments = \Reyhane\BooklyHelper::get_all_future_appointments();
 
             <?php foreach ($dates as $date) {
 
-                $jdate = \Morilog\Jalali\Jalalian::forge($date);
+                $timestamp = $date['timestamp'];
 
-                $date_object = new DateTime("@$date");
+                $jdate = \Morilog\Jalali\Jalalian::forge($timestamp);
 
-                $workload = $staff[0]->getWorkload($date_object->format("Y-m-d"));
+                $date_object = new DateTime("@$timestamp");
 
-                $holiday = $jdate->getDayOfWeek() > 4 || $staff[0]->isOnHoliday( $date_object );
+                if(
+                        $jdate->getDayOfWeek() % 2 !== 0  ||
+                        $jdate->getDayOfWeek() > 4 ||
+                        in_array( $date_object->format('Y-m-d') , $holidays )
+                ){
 
-                $extra_class = $holiday ? '  holiday ' : '';
+                    continue;
+
+                }
+
+                $extra_class = $first ? ' active ' : '';
+
+                $first = false;
 
                 ?>
 
-                <div class="reyhane-date-item <?php echo $extra_class ?>">
+                <div class="reyhane-date-item <?php echo $extra_class ?>" data-date="<?php echo $date['formatted_date']; ?>">
 
                     <span class="reyhane-appointment-date-day-of-week reyhane-date-item-text"><?php echo $jdate->format('l') ?></span>
 
@@ -69,14 +80,34 @@ $appointments = \Reyhane\BooklyHelper::get_all_future_appointments();
 
         </div>
 
+
         <div class="reyhane-appointment-times-container">
 
             <?php foreach ($times as $time) { ?>
 
+                <div class="reyhane-appointment-time-item" data-time="<?php echo $time; ?>">
+
+                    <?php echo \Reyhane\helper::englishToPersianNumber($time) ?>
+
+                </div>
 
             <?php } ?>
 
         </div>
+
+        <button class="reyhane-submit-calendar-button">
+
+            <span class="reyhane-submit-calendar-button-title">
+                ادامه
+            </span>
+
+            <span class="reyhane-submit-calendar-button-icon">
+
+                <?php \Reyhane\helper::print_svg(\Reyhane\config::$imgPath . "/svg/select-service-arrow.svg");  ?>
+
+            </span>
+
+        </button>
 
     </div>
 

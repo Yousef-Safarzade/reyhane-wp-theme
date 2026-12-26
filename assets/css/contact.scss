@@ -52,6 +52,12 @@
 
       margin-bottom: 24px;
 
+      @include mixins.laptopResponsive{
+
+        max-width: 90%;
+
+      }
+
 
     }
 
@@ -112,6 +118,13 @@
               display: flex;
 
               gap: 10px;
+
+            }
+
+
+            @include mixins.laptopResponsive{
+
+              width: 80%;
 
             }
 

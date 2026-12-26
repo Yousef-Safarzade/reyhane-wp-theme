@@ -32,6 +32,11 @@
     grid-template-columns: 1fr;
   }
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .reyhane-show-testimonials-grid-main-container .reyhane-show-testimonials-grid-items-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .reyhane-show-testimonials-grid-main-container .reyhane-show-testimonials-grid-items-container .reyhane-show-testimonials-grid-item {
   padding: 30px 15px;
   background-color: var(--reyhane-color-netural-50);

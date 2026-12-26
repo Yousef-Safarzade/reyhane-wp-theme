@@ -135,6 +135,14 @@ class ThemeSettings
                     'subsection' => true
                 ),
 
+                array(
+                    'title' => esc_html__('Meli Payamak', 'textdomain'),
+                    'id' => esc_html__('meli-payamak-theme-setting', 'textdomain'),
+                    'icon' => 'el el-fontsize',
+                    'fields' => self::require_config_template('meli-payamak'),
+                    'subsection' => true
+                ),
+
             );
 
 

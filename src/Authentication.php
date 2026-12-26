@@ -99,9 +99,21 @@ class Authentication
             );
 
 
+            $smsClient = new MeliPaymakHelper();
+
+            $sms_request_result = $smsClient->send_confirm_code($_POST['phoneNumber'] , $otp );
+
+            if ( !$sms_request_result ){
+
+                wp_send_json(array(
+                    'success' => false,
+                    'message' => '<span>مشکلی در ارسال پیامک وجود دارد لطفا دوباره تلاش کنید</span>',
+                ),200);
+
+            }
+
             wp_send_json(array(
                 'success' => true,
-                'otp'     => $otp,
                 'message' => '<span>کد با موفقیت ارسال شد</span>',
                 'expires_at' => $expires_at,
             ),200);
@@ -198,7 +210,9 @@ class Authentication
                 )
             ]);
 
-            BooklyHelper::create_or_update_bookly_customer($_POST['phoneNumber'],'','',$user_id);
+            $meliPayamakClient = new MeliPaymakHelper();
+
+            $meliPayamakClient->add_contact($_POST['phoneNumber']);
 
         } else {
 

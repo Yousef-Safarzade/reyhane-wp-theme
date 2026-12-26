@@ -1,6 +1,20 @@
+@use 'mixins';
+
 .page-template-appointment {
 
-  padding-top: 200px;
+  padding-top: 140px;
+
+  padding-bottom: 140px;
+
+  @include mixins.mobileResponsive{
+
+    padding-top: 20px;
+
+    padding-bottom: 0;
+
+    #wpadminbar{display: none;}
+
+  }
 
   .reyhane-appointment-form-top-bar{
 
@@ -16,6 +30,18 @@
 
     margin-bottom: 40px;
 
+    @include mixins.mobileResponsive{
+
+      align-items: center;
+
+      justify-content: space-around;
+
+      max-width: 90%;
+
+      margin: 50px auto 40px auto;
+
+    }
+
 
     .reyhane-appointment-top-bar-separator {
 
@@ -28,6 +54,12 @@
       height: 100%;
 
       margin-top: -35px;
+
+      @include mixins.mobileResponsive{
+
+        display: none;
+
+      }
 
     }
 
@@ -123,9 +155,7 @@
 
   .reyhane-appointment-main-container{
 
-    width: 590px;
-
-    height: 350px;
+    min-width: 590px;
 
     padding : 24px;
 
@@ -136,6 +166,14 @@
     align-self: center;
 
     justify-self: center;
+
+    @include mixins.mobileResponsive{
+
+      max-width: 90%;
+
+      min-width: 90%;
+
+    }
 
     section {
 
@@ -149,6 +187,16 @@
         grid-template-columns: 1fr 1fr;
 
         gap: 12px;
+
+        @include mixins.mobileResponsive{
+
+          display: flex;
+
+          flex-direction: column;
+
+          justify-content: center;
+
+        }
 
         .reyhane-service{
 
@@ -171,6 +219,12 @@
           border-radius: 16px;
 
           cursor: pointer;
+
+          @include mixins.mobileResponsive{
+
+            width: 100%;
+
+          }
 
           .reyhane-service-title{
 
@@ -274,6 +328,37 @@
         align-items: center;
 
         margin-bottom: 24px;
+
+
+        .appointment-expiration-timer{
+
+          margin-right: auto;
+
+          background-color: var(--reyhane-color-error-400);
+
+          color: var(--reyhane-color-error-900);
+
+          font : var(--reyhane-typography-b3);
+
+          display: flex;
+
+          align-items: center;
+
+          justify-content: center;
+
+          border-radius: 59px;
+
+          height: 36px;
+
+          width: 54px;
+
+          text-align: center;
+
+          font-weight: 600;
+
+          padding-top: 4px;
+
+        }
 
         .reyhane-appointment-arrow-container {
 
@@ -508,12 +593,726 @@
 
           font : var(--reyhane-typography-b1);
 
+          &.selected{
+
+            background-color: var( --reyhane-color-secondary-600);
+
+            color: var(--reyhane-color-netural-50);
+
+          }
+
+          &.disabled{
+
+            background-color: var( --reyhane-color-netural-200);
+
+            color: var( --reyhane-color-netural-500);
+
+            pointer-events: none;
+
+            border: none;
+
+
+          }
+
+        }
+
+      }
+
+      .reyhane-submit-calendar-button {
+
+        width: 100%;
+
+        display: flex;
+
+        gap: 10px;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background: var(--reyhane-accent-color);
+
+        color: var(--reyhane-color-netural-50);
+
+        border: none;
+
+        margin-top: 32px;
+
+        border-radius: 12px;
+
+        .reyhane-submit-calendar-button-title{
+
+          font : var(--reyhane-typography-s2);
+
+          color: var(--reyhane-color-netural-50);
+
+          margin-bottom: 0;
+
+        }
+
+      }
+
+    }
+
+
+
+
+
+    section#finish{
+
+      display: flex;
+
+      align-items: center;
+
+      flex-direction: column;
+
+      .appointment-finish-main-title{
+
+        font: var(--reyhane-typography-h5);
+
+        color: var(--reyhane-color-netural-900);
+
+        margin-bottom: 11px;
+
+      }
+
+      .appointment-finish-sub-title{
+
+        font: var(--reyhane-typography-b1);
+
+        color: var(--reyhane-color-netural-600);
+
+        margin-bottom: 35px;
+
+      }
+
+
+      .appointment-finish-button{
+
+        background-color: var(--reyhane-accent-color);
+
+        font: var(--reyhane-typography-b3);
+
+        color: var(--reyhane-color-netural-50);
+
+        border-radius: 12px;
+
+        padding : 10px 22px;
+
+        margin-bottom: 20px;
+
+        transition: all linear 0.2s;
+
+
+        &:hover{
+
+          background-color: var(--reyhane-color-primary-700);
+
+
         }
 
       }
 
 
+
     }
+
+
+
+
+
+    section#payment{
+
+      .section-content{
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 24px;
+
+        @include mixins.mobileResponsive{
+
+          display: flex;
+
+          flex-direction: column;
+
+          align-items: center;
+
+          justify-content: center;
+
+        }
+
+        .appointment-info-column{
+
+          width : 460px;
+
+          display: flex;
+
+          flex-direction: column;
+
+          @include mixins.mobileResponsive{
+
+            width: 100%;
+
+          }
+
+          .appointment-info-detail{
+
+            display: flex;
+
+            flex-direction: column;
+
+
+            padding: 0 24px;
+
+            background: var(--reyhane-color-netural-200);
+
+            border-radius: 14px;
+
+
+
+            .appointment-info-item{
+
+              height: 55px;
+
+              display: flex;
+
+              align-items: center;
+
+              border-bottom: 1px dashed var(--reyhane-color-netural-500);
+
+              @include mixins.mobileResponsive{
+
+                height: 50px;
+
+
+              }
+
+              &:last-child{
+
+                border-bottom: 0;
+
+              }
+
+
+              .appointment-info-item-label{
+
+                font: var(--reyhane-typography-b2);
+
+                @include mixins.mobileResponsive{
+
+                  font: var(--reyhane-typography-b3);
+
+
+                }
+
+              }
+
+              .appointment-info-item-value{
+
+                margin-right: auto;
+
+                font: var(--reyhane-typography-b1);
+
+                @include mixins.mobileResponsive{
+
+                  font: var(--reyhane-typography-b3);
+
+
+                }
+
+
+              }
+
+            }
+
+
+          }
+
+
+
+        }
+
+
+
+        .appointment-payment-info{
+
+          max-width: 460px;
+
+          display: flex;
+
+          flex-direction: column;
+
+          @include mixins.mobileResponsive{
+
+            width: 100%;
+
+          }
+
+
+          .appointment-payment-detail{
+
+            display: flex;
+
+            flex-direction: column;
+
+            border : 1px solid var(--reyhane-color-netural-400);
+
+            border-radius: 14px;
+
+            padding: 0 24px;
+
+            .appointment-payment-item{
+
+              height: 55px;
+
+              display: flex;
+
+              align-items: center;
+
+              border-bottom: 1px dashed var(--reyhane-color-netural-400);
+
+              @include mixins.mobileResponsive{
+
+                height: 50px;
+
+              }
+
+              &:last-child{
+
+                border-bottom: 0;
+
+              }
+
+
+              .appointment-payment-item-label{
+
+                font: var(--reyhane-typography-b2);
+
+              }
+
+              .appointment-payment-item-value{
+
+                margin-right: auto;
+
+                bdi { direction: rtl; }
+
+                font: var(--reyhane-typography-b1);
+
+                &.total-value{
+
+                  color: var(--reyhane-accent-color);
+
+                }
+
+                @include mixins.mobileResponsive{
+
+                  font: var(--reyhane-typography-b3);
+
+
+                }
+
+
+              }
+
+
+            }
+
+          }
+
+
+
+          .payment-description{
+
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 24px;
+
+            background-color: var(--reyhane-color-netural-300);
+
+            border-radius: 14px;
+
+            margin-top: 14px;
+
+            @include mixins.mobileResponsive{
+
+              margin-top: 24px;
+
+              height: 50px;
+
+            }
+
+            .payment-description-label{
+
+              font: var(--reyhane-typography-b2);
+
+              @include mixins.mobileResponsive{
+
+                font: var(--reyhane-typography-b3);
+
+              }
+
+            }
+
+            svg{
+
+              margin-right: auto;
+
+              width: 30px;
+
+              path{
+
+                fill : var(--reyhane-color-netural-900);
+
+
+              }
+
+
+
+            }
+
+
+          }
+
+
+          .appointment-payment-pay-button{
+
+            height: 50px;
+
+            border-radius: 14px;
+
+            background-color: var(--reyhane-accent-color);
+
+            color: var(--reyhane-color-netural-50);
+
+            font: var(--reyhane-typography-s2);
+
+            text-align: center;
+
+            border: none;
+
+            margin-top: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            @include mixins.mobileResponsive{
+
+              margin-top: 24px;
+
+            }
+
+
+            .button-title{
+
+              margin-bottom: 0;
+
+            }
+
+            .doing-ajax-animation{
+
+              display: none;
+
+              width: 50px;
+
+            }
+
+            &.doing-ajax{
+
+              .button-title{
+
+                display: none;
+
+              }
+
+              .doing-ajax-animation{
+
+                display: flex;
+
+              }
+
+
+
+            }
+
+          }
+
+          .appointment-payment-cancel-button{
+
+            color: var(--reyhane-color-netural-500);
+
+            font: var(--reyhane-typography-s2);
+
+            text-align: center;
+
+            border: none;
+
+            margin-top: 12px;
+
+            &:hover,&:focus{
+
+              background-color: transparent;
+
+            }
+
+          }
+
+
+        }
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+  }
+
+
+  #reyhane-confirm-appointment-popup{
+
+    &.hidden{ display : none ; }
+
+    position: fixed;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    top : 0;
+
+    left: 0;
+
+    z-index: 999;
+
+    .confirm-appointment-popup-overlay{
+
+      position: fixed;
+
+      width:100%;
+
+      height: 100%;
+
+      top : 0;
+
+      left: 0;
+
+      background-color: rgba(0, 0, 0, 0.8);
+
+      z-index: 999;
+
+
+    }
+
+    .confirm-appointment-popup-container {
+
+      position: relative;
+
+      width: 470px;
+
+      background: var(--reyhane-color-netural-50);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 35px;
+
+      z-index: 1000;
+
+      border-radius: 24px;
+
+      .confirm-appointment-popup-message {
+
+        color: var(--reyhane-color-netural-900);
+
+        text-align: center;
+
+        font: var(--reyhane-typography-s2);
+
+        margin-bottom: 10px;
+
+      }
+
+      input[type='text']{
+
+        padding: 12px;
+
+        border-radius: 12px;
+
+        font: var(--reyhane-typography-s2);
+
+        color: var(--reyhane-color-netural-900);
+
+        height: 48px;
+
+        direction: rtl;
+
+        text-align: right;
+
+        &:focus{
+
+          outline: none;
+
+          border-color:  var(--reyhane-color-error-900);
+
+        }
+
+        &.error{
+
+          border: 1px solid  var(--reyhane-color-error-900);
+
+        }
+
+      }
+
+      .confirm-appointment-error-message{
+
+        font:var(--reyhane-typography-c1);
+
+        color: var(--reyhane-color-error-900);
+
+        margin-top: 10px;
+
+        margin-bottom: 0;
+
+        text-align: right;
+
+        width: 100%;
+
+        padding-right: 12px;
+
+        font-weight: 600;
+
+        &.hidden{
+
+          display: none;
+
+        }
+
+      }
+
+
+      button{
+
+        width: 100%;
+
+        height: 50px;
+
+        font: var(--reyhane-typography-s2);
+
+        color: var(--reyhane-color-netural-50);
+
+        background-color: var(--reyhane-accent-color);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border: 0;
+
+        border-radius: 12px;
+
+        margin-top: 20px;
+
+        transition: all linear .2s;
+
+        cursor: pointer;
+
+        .doing-ajax-animation{
+
+          display: none;
+
+          width: 50px;
+
+        }
+
+        &:hover{
+
+          background-color: var(--reyhane-color-primary-700);
+
+        }
+
+        .button-title{
+
+          margin-bottom: 0;
+
+        }
+
+        &.doing-ajax{
+
+          pointer-events: none;
+
+          .doing-ajax-animation{
+
+            display: flex;
+
+          }
+
+          .button-title{
+
+            display: none;
+
+          }
+
+        }
+
+
+      }
+
+      .confirm-appointment-popup-close-button {
+
+        position: absolute;
+
+        top: 5px;
+
+        right: 10px;
+
+        cursor: pointer;
+
+        svg{
+
+          width: 20px;
+
+          height: 20px;
+
+        }
+
+      }
+
+
+
+    }
+
 
   }
 

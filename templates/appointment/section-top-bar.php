@@ -1,6 +1,6 @@
 <div class="reyhane-appointment-form-top-bar">
 
-    <div class="reyhane-appointment-top-bar-item active-step">
+    <div class="reyhane-appointment-top-bar-item <?php echo !$args['payment'] ? 'active-step' : '' ?>">
 
         <div class="reyhane-appointment-top-bar-item-icon" data-id="service">
 
@@ -36,7 +36,7 @@
 
     </div>
 
-    <div class="reyhane-appointment-top-bar-item" data-id="payment">
+    <div class="reyhane-appointment-top-bar-item <?php echo $args['payment'] ? 'active-step' : '' ?>" data-id="payment">
 
         <div class="reyhane-appointment-top-bar-item-icon">
 

@@ -113,7 +113,7 @@ class reyhane_show_services_grid_widget extends \Elementor\Widget_Base {
 
                         <img class="reyhane-show-services-grid-item-image" src="<?php echo $item['thumbnail_url'];?>" alt="<?php echo $item['title'];?>" >
 
-                        <p class="reyhane-show-services-grid-item-title"><?php echo $item['title'];?></p>
+                        <p class="reyhane-show-services-grid-item-title"><?php echo $item['menu_title'];?></p>
 
                         <p class="reyhane-show-services-grid-item-sub-title"><?php echo $item['sub_title'];?></p>
 

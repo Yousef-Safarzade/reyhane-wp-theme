@@ -1,12 +1,18 @@
 <?php
 
-$invoices = \Reyhane\BooklyHelper::get_user_invoices();
+use Reyhane\Appointments;
+
+$user_id =  get_current_user_id();
+
+$invoices = \Reyhane\Appointments::get_user_appointments_invoices( $user_id );
 
 $first_item = true;
 
 $extra_class = empty( $invoices ) ? ' no-invoice ' : ' ';
 
-$status_labels = \Reyhane\BooklyHelper::get_invoices_status_labels();
+$status_labels = Appointments::get_invoices_status_labels( );
+
+
 
 ?>
 
@@ -20,15 +26,19 @@ $status_labels = \Reyhane\BooklyHelper::get_invoices_status_labels();
 
         <?php foreach( $invoices as $invoice ) { ?>
 
+            <?php $is_free = $invoice->get_total() == 0; ?>
+
+            <?php $status = $invoice->get_status(); ?>
+
             <div class="reyhane-user-invoice-item <?php echo !$first_item ? 'hide-column-title' : '' ?>">
 
                 <div class="invoice-data-column">
 
                     <div class="column-title">وضعیت تراکنش</div>
 
-                    <div class="column-value <?php echo $invoice['status']  === 'completed' || $invoice['type'] ==='free' ? 'success' : 'error' ?>">
+                    <div class="column-value <?php echo $status  === 'completed' ||$is_free ? 'success' : 'error' ?>">
 
-                        <span>  <?php echo $invoice['type'] ==='free' ? 'پرداخت شده' : $status_labels[ $invoice['status'] ] ?> </span>
+                        <span>  <?php echo $is_free ? 'پرداخت شده' : $status_labels[ $status ] ?> </span>
 
                     </div>
 
@@ -42,13 +52,17 @@ $status_labels = \Reyhane\BooklyHelper::get_invoices_status_labels();
 
                         <?php
 
-                            if ( $invoice['type'] === 'free' ){
+                            if ( $is_free ) {
 
                                 printf ('رایگان') ;
 
                             } else {
 
-                                printf ('%s %s' , \Reyhane\helper::englishToPersianNumber( $invoice['total'] ) , 'تومان  ') ;
+                                printf ('%s %s' ,
+                                        \Reyhane\helper::englishToPersianNumber( $invoice->get_total() ) ,
+                                        get_woocommerce_currency_symbol()
+
+                                ) ;
 
                             }
 
@@ -64,7 +78,7 @@ $status_labels = \Reyhane\BooklyHelper::get_invoices_status_labels();
 
                     <div class="column-value">
 
-                        <?php echo   \Reyhane\helper::englishToPersianNumber( \Reyhane\helper::convert_date_to_shamsi( $invoice['created_at'] ) ); ?>
+                        <?php echo   \Reyhane\helper::englishToPersianNumber( \Reyhane\helper::convert_date_to_shamsi( $invoice->get_date_created() , 'j  F , Y' ) ) ?>
 
                     </div>
 

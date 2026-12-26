@@ -96,6 +96,41 @@
 
                         <?php } ?>
 
+
+                        <?php if(!empty($fields['contact_phone_number_3'])){ ?>
+
+                            <span class="separator">|</span>
+
+                            <span class="left">
+
+                                <a href="tel:<?php echo $fields['contact_phone_number_3']; ?>">
+
+                                    <?php echo \Reyhane\helper::englishToPersianNumber($fields['contact_phone_number_3']); ?>
+
+                                </a>
+
+                            </span>
+
+                        <?php } ?>
+
+
+                        <?php if(!empty($fields['contact_phone_number_4'])){ ?>
+
+                            <span class="separator">|</span>
+
+                            <span class="left">
+
+                                <a href="tel:<?php echo $fields['contact_phone_number_4']; ?>">
+
+                                    <?php echo \Reyhane\helper::englishToPersianNumber($fields['contact_phone_number_4']); ?>
+
+                                </a>
+
+                            </span>
+
+                        <?php } ?>
+
+
                     </p>
 
                 </div>

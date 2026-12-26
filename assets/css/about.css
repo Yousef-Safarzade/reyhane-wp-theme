@@ -148,6 +148,11 @@
   color: var(--reyhane-color-netural-600);
   margin-bottom: 0;
 }
+@media (min-width: 768px) and (max-width: 1280px) {
+  .page-template-about .reyhane-approaches-main-container .reyhane-approaches-items-container .reyhane-approaches-item .reyhane-approaches-item-sub-title {
+    text-align: center;
+  }
+}
 .page-template-about .reyhane-skills {
   background-color: var(--reyhane-color-netural-50);
   padding: 50px 0;
@@ -199,6 +204,12 @@
   gap: 8px;
   font: var(--reyhane-typography-b1);
   color: var(--reyhane-color-netural-700);
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .page-template-about .reyhane-skills .reyhane-skills-container .right-col .reyhane-skills-items-container .reyhane-skills-item {
+    font: var(--reyhane-typography-b2);
+    gap: 4px;
+  }
 }
 .page-template-about .reyhane-skills .reyhane-skills-container .left-col {
   background-repeat: no-repeat;

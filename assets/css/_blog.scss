@@ -433,6 +433,13 @@
 
     grid-template-columns: repeat(3,1fr);
 
+    @include mixins.laptopResponsive{
+
+      grid-template-columns: repeat(2,1fr);
+
+
+    }
+
     border-radius: 12px;
 
     margin-bottom: 80px !important;

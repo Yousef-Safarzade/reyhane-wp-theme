@@ -226,7 +226,9 @@ class scripts
 
         wp_localize_script('reyhane-appointment-script', 'localizedData',
             array(
-                'ajaxurl' => admin_url( 'admin-ajax.php' ),
+                'userID' => get_current_user_id(),
+                'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+                'appointments' => Appointments::get_all_appointments_dates()
             )
         );
 

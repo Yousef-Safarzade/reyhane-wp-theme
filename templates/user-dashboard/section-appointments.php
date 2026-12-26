@@ -1,18 +1,18 @@
 <?php
 
-$user_appointments = \Reyhane\BooklyHelper::get_user_appointments();
+use Reyhane\Appointments;
 
-$services = \Reyhane\BooklyHelper::get_all_services();
+$user_id = get_current_user_id();
 
-$status_labels = \Reyhane\BooklyHelper::get_appointment_status_labels();
+$user_appointments = \Reyhane\Appointments::get_user_appointments($user_id);
 
 $extra_class = empty( $user_appointments ) ? 'no-appointments' : '';
+
+$status_labels = Appointments::get_appointment_status_labels();
 
 ?>
 
 <div class="reyhane-user-appointments-container <?php echo $extra_class; ?>">
-
-
 
         <?php if ( empty( $user_appointments ) ){ ?>
 
@@ -26,9 +26,13 @@ $extra_class = empty( $user_appointments ) ? 'no-appointments' : '';
 
                 <?php
 
-                $is_error = in_array( $appointment['status'] , ['rejected', 'cancelled']);
+                $appointment_data = get_post_meta($appointment);
 
-                $appointment_date = \Reyhane\helper::convert_date_to_shamsi($appointment['start_date']);
+                $is_error = in_array( $appointment_data['status'][0] , ['rejected', 'cancelled']);
+
+                $appointment_date = \Reyhane\helper::convert_date_to_shamsi($appointment_data['start_date'][0]);
+
+                $product_object = wc_get_product( $appointment_data['service_name'][0]);
 
                 ?>
 
@@ -53,13 +57,11 @@ $extra_class = empty( $user_appointments ) ? 'no-appointments' : '';
 
                         <div class="column-value">
 
-                            <?php echo $services[ $appointment['service_id'] ]['title']; ?>
+                            <?php echo $product_object->get_title(); ?>
 
                         </div>
 
                     </div>
-
-
 
                     <div class="appointment-data-column">
 
@@ -69,7 +71,7 @@ $extra_class = empty( $user_appointments ) ? 'no-appointments' : '';
 
                         <span>
 
-                            <?php echo $status_labels[ $appointment['status'] ]; ?>
+                            <?php echo $status_labels[ $appointment_data['status'][0] ]; ?>
 
                         </span>
 
@@ -79,16 +81,16 @@ $extra_class = empty( $user_appointments ) ? 'no-appointments' : '';
                     </div>
 
 
-
                     <div class="appointment-data-column">
 
                         <div class="column-title">هزینه</div>
 
                         <div class="column-value">
 
-                            <?php $price = $services[ $appointment['service_id'] ]['price']; ?>
-
-                            <?php printf('%s %s' , \Reyhane\helper::englishToPersianNumber($price) , ' تومان ') ?>
+                            <?php printf('%s %s' ,
+                                    \Reyhane\helper::englishToPersianNumber( $product_object->get_display_price() ) ,
+                                    get_woocommerce_currency_symbol()
+                            ) ?>
 
                         </div>
 

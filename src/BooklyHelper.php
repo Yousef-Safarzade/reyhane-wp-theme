@@ -88,18 +88,7 @@ class BooklyHelper
     }
 
 
-    public static function get_appointment_status_labels(){
 
-        return array(
-            'done' => 'انجام شده',
-            'approved' => 'تایید شده',
-            'rejected' => 'عدم تایید',
-            'cancelled' => 'کنسل شده',
-            'pending' => 'در انتظار',
-
-        );
-
-    }
 
 
 
@@ -140,16 +129,7 @@ class BooklyHelper
     }
 
 
-    public static function get_invoices_status_labels(){
 
-        return array(
-            'completed' => 'پرداخت شده',
-            'approved' => 'تایید شده',
-            'rejected' => 'عدم تایید',
-            'pending' => 'در انتظار پرداخت'
-        );
-
-    }
 
 
     public static function create_or_update_bookly_customer($phone_number,$first_name = '' ,$last_name = '' , $user_id = ''){
@@ -262,6 +242,68 @@ class BooklyHelper
         set_transient('bookly_session_'.$user_id,$session_id);
 
         return $session_id;
+
+
+    }
+
+
+
+
+    public static function set_appointment(){
+
+        $staff_id = 1;
+
+        $service_id = 1;
+
+        $staff = new \Bookly\Lib\Entities\Staff();
+
+        $customer =
+
+        $staff->load( $staff_id );
+
+
+
+        $wp_tz = \Bookly\Lib\Config::getWPTimeZone();
+
+        $display_tz = $staff->getTimeZone();
+
+
+
+        $custom_service_name = '';
+
+        $custom_service_price = '';
+
+        $notification = false;
+
+        $location_id = 0;
+
+        $appointment_id = 0;
+
+        $skip_date = 0;
+
+
+        \Bookly\Lib\Utils\Appointment\save(
+            0,
+            1,
+            1,
+            '',
+            '',
+            0,
+            false,
+            '2026-10-28 14:00:00',
+            '2026-10-28 16:00:00',
+            false,
+
+            [],
+            '',
+            'backend'
+
+
+
+        );
+
+
+
 
 
     }

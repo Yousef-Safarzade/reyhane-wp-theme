@@ -57,6 +57,13 @@
 
     }
 
+    @include mixins.laptopResponsive{
+
+      grid-template-columns: 1fr 1fr;
+
+
+    }
+
     .reyhane-show-testimonials-grid-item{
 
       padding: 30px 15px;
